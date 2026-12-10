@@ -127,3 +127,9 @@ sudo visudo -c
 cd ../../usr/local/bin
 sudo touch monitoring.sh
 ls -l
+
+sudo vim monitoring.sh
+copy and paste monitoring.sh
+after this :wq
+
+bash monitoring.sh
