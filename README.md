@@ -65,7 +65,7 @@ sudo service ufw start
 sudo ufw reload
 sudo ufw status
 
-vim /etc/login.defs
+sudo vim /etc/login.defs
 
 in login.defs file:
 Change PASS_MAX_DAYS to 30
@@ -81,6 +81,49 @@ sudo chage -l root
 sudo apt install -y libpam-pwquality
 dpkg -l libpam-pwquality
 
-vim /etc/pam.d/common-password (j'en suis la, il faut demander a claude si la ligne est juste sachant que je les deja save dans le fichier !)
+sudo vim /etc/pam.d/common-password 
 
-at end of line "password requisite pam_pwquality.so retry=3" add "minlen=10 ucredit=-1 lcredit=-1 dcredit=-1 maxrepeat=2 usercheck=1 difok=7 enforce_for_root"
+at end of line "password requisite pam_pwquality.so retry=3" add "minlen=10 ucredit=-1 lcredit=-1 dcredit=-1 maxrepeat=3 usercheck=1 difok=7 enforce_for_root"
+after this :wq
+
+sudo mkdir /var/log/sudo
+sudo visudo -f /etc/sudoers.d/yourfilename
+
+add in this new file:
+Defaults	passwd_tries=3
+Defaults	badpass_message="Your password is incorrect!"
+Defaults	log_input
+Defaults	log_output
+Defaults	iolog_dir="/var/log/sudo"
+Defaults	requiretty
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+after this :wq
+
+sudo chmod 0440 etc/sudoers.d/yourfilename
+ls /etc/sudoers.d
+sudo visudo -c
+
+sudo passwd root
+Authenticate with your user password
+enter your new password
+retype new password
+
+if the new password is rigth you see
+passwd: password updated successfully
+
+passwd your_user
+Authenticate with your user password
+enter your new password
+retype new password
+
+if the new password is rigth you see
+passwd: password updated successfully
+
+sudo chage -l mamatter
+sudo chage -l root
+grep pwquality /etc/pam.d/common-password
+sudo visudo -c
+
+cd ../../usr/local/bin
+sudo touch monitoring.sh
+ls -l
