@@ -67,6 +67,15 @@ sudo ufw status
 
 sudo vim /etc/login.defs
 
+in vm settings, choose network and avanced settings
+search forwarding and add new port !
+- name : ssh
+- Protocol : TCP
+- Host IP : None
+- HostPort : 4242
+- Guest IP : None
+- Guest Port : 4242
+
 in login.defs file:
 Change PASS_MAX_DAYS to 30
 Change PASS_MIN_DAYS to 2
@@ -137,8 +146,8 @@ bash monitoring.sh
 cd
 crontab -e
 add two line : 
-@reboot bash /chemin/vers/script.sh | wall -n
 */10 * * * * bash /home/user/script.sh | wall -n
+@reboot bash /chemin/vers/script.sh | wall -n
 after this :wq
 
 crontab -l
