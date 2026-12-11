@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by mamatter.*
+*This project has been created as part of the 42 curriculum by <login>.*
 
 # Born2beRoot
 
@@ -14,9 +14,9 @@ network security, and simple automation.
 Main features of the project:
 
 - A virtual machine with encrypted LVM partitions
-- An SSH service on port 4242 (root login is forbidden)
+- An SSH service on port 4242 (root <login> is forbidden)
 - A firewall that only allows port 4242
-- A strong password policy
+- A strong password policy (minimum of 2 days between changes, warning 7 days before expiration, password must not contain the username, 7 characters different from the previous one (except for root))
 - A strict `sudo` configuration
 - A user with the `sudo` and `user42` groups
 - A bash script, `monitoring.sh`, that shows system information on all
@@ -56,14 +56,14 @@ recommended for beginners in system administration.
 | Topic | Choice |
 |-------|--------|
 | Partitions | Encrypted LVM with several logical volumes (`/`, `swap`, `/home`) |
-| Hostname | `mamatter42` |
-| Users | `root` and `mamatter` (groups: `user42`, `sudo`) |
-| SSH | Port 4242, root login disabled |
+| Hostname | `<login>42` |
+| Users | `root` and `<login>` (groups: `user42`, `sudo`) |
+| SSH | Port 4242, root <login> disabled |
 | Firewall | UFW, only port 4242 open, active at startup |
 | Security module | AppArmor, running at startup |
 | Password policy | Expires every 30 days, minimum 10 characters, uppercase, lowercase, number, no more than 3 identical characters in a row |
 | Sudo rules | 3 attempts, custom error message, logs in `/var/log/sudo/`, TTY mode enabled, restricted paths |
-| Monitoring | `monitoring.sh` run every 10 minutes with `cron` and `wall`, can be found in the folder ../../usr/local/bin |
+| Monitoring | `monitoring.sh` run every 10 minutes with `cron` and `wall`, can be found in the folder ../../usr/local/bin/minotoring.sh |
 | Services | Only the minimum: SSH, UFW, sudo, cron |
 
 ### Comparisons
