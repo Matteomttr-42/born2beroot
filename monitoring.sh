@@ -1,34 +1,32 @@
 #!/bin/bash
 
 arg=$(uname -a)
-printf "#Architecture: ${arg}\n"
+printf "#Architecture: %s\n" "${arg}"
 
 arg=$(lscpu | grep Socket | awk '{print $2}')
-printf "#CPU physical: ${arg}\n"
+printf "#CPU physical: %s\n" "${arg}"
 
 arg=$(nproc)
-printf "#vCPU: ${arg}\n"
+printf "#vCPU: %s\n" "${arg}"
 
 arg=$(free -m | grep Mem | awk '{print $3}')
 arg1=$(free -m | grep Mem | awk '{print $2}')
 arg2=$(free -m | grep Mem | awk '{print $3/$2 * 100}')
-printf "#Memory Usage: ${arg}/${arg1}MB (%.2f%%)\n" "${arg2}"
+printf "#Memory Usage: %s/%sMB (%.2f%%)\n" "${arg}" "${arg1}" "${arg2}"
 
-arg=$(df -h --block-size=G --total | tail -n 1 | awk '{print $3}' | cut -d G -f1)
-arg1=$(df -h --block-size=G --total | tail -n 1 | awk '{print $2}' | cut -d G -f1)
-arg2=$(df -h --block-size=G --total | tail -n 1 | awk '{print $5}' | cut -d G -f1)
-printf "#Disk Usage: ${arg}/${arg1}Gb (%s)\n" "${arg2}"
+arg=$(df -m | awk '/^\/dev\// {used += $3} END {printf "%d", used}')
+arg1=$(df -m | awk '/^\/dev\// {total += $2} END {printf "%d", total}')
+arg2=$(df -m | awk '/^\/dev\// {used += $3; total += $2} END {printf "%d", used / total * 100}')
+printf "#Disk Usage: %s/%sMB (%s%%)\n" "${arg}" "${arg1}" "${arg2}"
 
-arg=$(vmstat | tail -n 1 | awk '{print $14}')
-arg1=$(vmstat | tail -n 1 | awk '{print $13}')
-arg2=$((arg + arg1))
-printf "#CPU load: ${arg2}%%\n"
+arg=$(vmstat 1 2 | tail -n 1 | awk '{printf "%.1f", $13 + $14}')
+printf "#CPU load: %s%%\n" "${arg}"
 
 arg=$(who -b | awk '{print $3 " " $4}')
-printf "#Last boot: ${arg}\n"
+printf "#Last boot: %s\n" "${arg}"
 
 arg=$(lsblk | awk '{print $6}' | grep  'lvm' | wc -l)
-if [ ${arg} -gt 0 ]
+if [ "${arg}" -gt 0 ]
 then
 	printf "#LVM use: yes\n"
 else
@@ -36,14 +34,14 @@ else
 fi
 
 arg=$(ss -t | grep ESTAB | wc -l)
-printf "#Connections TCP: $arg ESTABLISHED\n"
+printf "#Connections TCP: %s ESTABLISHED\n" "${arg}"
 
 arg=$(who | wc -l)
-printf "#User log: ${arg}\n"
+printf "#User log: %s\n" "${arg}"
 
 arg=$(hostname -I)
-arg1=$(ip link | tail -n 2 | grep "link" | awk '{print $2}')
-printf "#Network: IP ${arg} (${arg1})\n"
+arg1=$(ip link | awk '/link\/ether/ {print $2}')
+printf "#Network: IP %s (%s)\n" "${arg}" "${arg1}"
 
 arg=$(journalctl -q _COMM=sudo | grep COMMAND | wc -l)
-printf "#Sudo: ${arg} cmd\n"
+printf "#Sudo: %s cmd\n" "${arg}"
