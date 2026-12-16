@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <login>.*
+*This project has been created as part of the 42 curriculum by <mamatter>.*
 
 # Born2beRoot
 
@@ -14,7 +14,7 @@ network security, and simple automation.
 Main features of the project:
 
 - A virtual machine with encrypted LVM partitions
-- An SSH service on port 4242 (root <login> is forbidden)
+- An SSH service on port 4242 (root <mamatter> is forbidden)
 - A firewall that only allows port 4242
 - A strong password policy (minimum of 2 days between changes, warning 7 days before expiration, password must not contain the username, 7 characters different from the previous one (except for root))
 - A strict `sudo` configuration
@@ -56,9 +56,9 @@ recommended for beginners in system administration.
 | Topic | Choice |
 |-------|--------|
 | Partitions | Encrypted LVM with several logical volumes (`/`, `swap`, `/home`) |
-| Hostname | `<login>42` |
-| Users | `root` and `<login>` (groups: `user42`, `sudo`) |
-| SSH | Port 4242, root <login> disabled |
+| Hostname | `<mamatter>42` |
+| Users | `root` and `<mamatter>` (groups: `user42`, `sudo`) |
+| SSH | Port 4242, root <mamatter> disabled |
 | Firewall | UFW, only port 4242 open, active at startup |
 | Security module | AppArmor, running at startup |
 | Password policy | Expires every 30 days, minimum 10 characters, uppercase, lowercase, number, no more than 3 identical characters in a row |
